@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "portfoliolab"
+version = "0.1.0"
+description = "Portfolio construction and risk analytics for Indian multi-asset portfolios: efficient frontier, risk parity, Kelly sizing, drawdowns and Monte Carlo, in plain Python."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Neelakanta Adimulam" }]
+keywords = ["portfolio", "optimisation", "risk-parity", "kelly", "monte-carlo", "finance", "india"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Topic :: Office/Business :: Financial :: Investment",
+    "Intended Audience :: Education",
+]
+dependencies = [
+    "numpy>=1.24",
+    "pandas>=2.0",
+    "scipy>=1.10",
+    "matplotlib>=3.7",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "pillow>=9.1"]
+data = ["yfinance"]
+
+[project.urls]
+Homepage = "https://neelakanta.in"
+Repository = "https://github.com/neelakanta-adimulam/portfolio-lab"
+
+[project.scripts]
+portfoliolab = "portfoliolab.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
